@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101018">
+  <title>Wizard Chess — The King’s Gambit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wizard Chess home"><span class="brand-mark">✦</span><span>THE ENCHANTED<br><b>BOARD</b></span></a>
+      <div class="edition"><span class="edition-line"></span> WIZARD CHESS <span class="edition-line"></span></div>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound effects" title="Toggle sound">♫ <span>Sound on</span></button>
+    </header>
+
+    <section class="game-layout" aria-label="Wizard chess game">
+      <div class="board-column">
+        <div class="player-strip opponent-strip" id="opponentStrip">
+          <div class="player-avatar avatar-dark">♚</div>
+          <div class="player-copy"><span class="player-name">THE RIVAL</span><span class="player-sub" id="opponentSub">Black · The shadow side</span></div>
+          <div class="captured" id="blackCaptured" aria-label="Black captured pieces"></div>
+          <span class="turn-indicator" id="blackTurn"></span>
+        </div>
+        <div class="board-frame">
+          <div class="rank-labels" id="rankLabels" aria-hidden="true"></div>
+          <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+          <div class="file-labels" id="fileLabels" aria-hidden="true"></div>
+          <div class="board-glow"></div>
+        </div>
+        <div class="player-strip player-strip-bottom" id="playerStrip">
+          <div class="player-avatar avatar-light">♔</div>
+          <div class="player-copy"><span class="player-name">YOU</span><span class="player-sub" id="playerSub">White · The light side</span></div>
+          <div class="captured" id="whiteCaptured" aria-label="White captured pieces"></div>
+          <span class="turn-indicator active" id="whiteTurn"></span>
+        </div>
+        <div class="board-tools">
+          <button class="text-button" id="flipButton" title="Flip the board"><span class="tool-icon">⤾</span> Flip board</button>
+          <span class="keyboard-hint">Select a piece, then a glowing square</span>
+          <button class="text-button" id="undoButton" title="Undo last move"><span class="tool-icon">↶</span> Undo</button>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="eyebrow"><span class="sparkle">✧</span> A DUEL OF WITS & WANDS</div>
+        <h1>Wizard<br><em>Chess</em></h1>
+        <p class="intro">Every move has a little magic.<br>Every check ends in a bang.</p>
+        <div class="rule-card"><span class="rule-icon">☄</span><div><b>THE KING’S GAMBIT</b><p>Give check and the enemy king detonates. No waiting for checkmate.</p></div></div>
+        <div class="status-card" id="statusCard" aria-live="polite">
+          <div class="status-orb" id="statusOrb"><span>♟</span></div>
+          <div class="status-copy"><span class="status-label" id="statusLabel">YOUR MOVE</span><strong id="statusText">White to move</strong><span class="status-detail" id="statusDetail">Choose a piece to begin.</span></div>
+        </div>
+        <button class="new-game-button" id="newGameButton"><span>✦</span> New duel <kbd>↻</kbd></button>
+        <div class="move-log-wrap"><div class="section-heading"><span>THE CHRONICLE</span><span id="moveCount">0 MOVES</span></div><div class="move-log" id="moveLog"><div class="empty-log"><span>♜</span><br>Your first move will be<br>written into legend.</div></div></div>
+        <footer class="panel-footer"><span>CLASSIC MOVES · UNCOMMON CONSEQUENCES</span><span>✦</span></footer>
+      </aside>
+    </section>
+    <div class="mobile-tip">A check is a finishing move. Keep your king safe.</div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="promotion-backdrop" id="promotionBackdrop" hidden><div class="promotion-dialog" role="dialog" aria-modal="true" aria-labelledby="promotionTitle"><span class="eyebrow">A PAWN’S DESTINY</span><h2 id="promotionTitle">Choose your transformation</h2><p>Your pawn has reached the far side.</p><div class="promotion-options" id="promotionOptions"></div></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
